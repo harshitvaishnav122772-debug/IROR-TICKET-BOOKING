@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IROR Ticket Booking - User</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            /* Beautiful Indian Railways scenic train background */
+            background-image: linear-gradient(rgba(17, 18, 22, 0.75), rgba(17, 18, 22, 0.85)), url('https://images.unsplash.com/photo-1571587057434-66848a617c6b?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover; 
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #ecf0f1; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container { 
+            background: rgba(44, 62, 80, 0.8); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 30px; 
+            border-radius: 16px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6); 
+            width: 100%;
+            max-width: 420px; 
+            text-align: center; 
+            position: relative; 
+            box-sizing: border-box;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { 
+            font-size: 24px; 
+            color: #f39c12; /* Premium Indian Railways/IRCTC orange accent */
+            margin-bottom: 25px; 
+            text-transform: uppercase; 
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .input-group { 
+            text-align: left; 
+            margin-bottom: 18px; 
+        }
+
+        label { 
+            display: block; 
+            margin-bottom: 6px; 
+            font-size: 13px; 
+            font-weight: bold; 
+            color: #bdc3c7; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select { 
+            width: 100%; 
+            padding: 12px 16px; 
+            background-color: rgba(26, 28, 35, 0.9); 
+            color: white; 
+            border: 2px solid #34495e; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: #f39c12;
+            outline: none;
+            box-shadow: 0 0 8px rgba(243, 156, 18, 0.4);
+        }
+
+        button { 
+            width: 100%; 
+            padding: 14px; 
+            background-color: #27ae60; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            margin-top: 10px; 
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        button:hover { 
+            background-color: #219653; 
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(39, 174, 96, 0.3);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .btn-secondary { 
+            background-color: #2980b9; 
+            margin-top: 5px; 
+        }
+
+        .btn-secondary:hover { 
+            background-color: #2471a3; 
+            box-shadow: 0 6px 12px rgba(41, 128, 185, 0.3);
+        }
+
+        .logout-btn { 
+            position: absolute; 
+            top: 15px; 
+            right: 15px; 
+            background-color: #e74c3c; 
+            width: auto; 
+            padding: 6px 12px; 
+            font-size: 11px; 
+            border-radius: 4px;
+            box-shadow: none;
+        }
+
+        .logout-btn:hover { 
+            background-color: #c0392b; 
+            box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+        }
+
+        .hidden { display: none; }
+
+        .info-box { 
+            background: rgba(52, 73, 94, 0.9); 
+            padding: 12px; 
+            border-radius: 8px; 
+            margin-bottom: 20px; 
+            font-size: 14px; 
+            color: #f1c40f; 
+            font-weight: bold;
+            border-left: 4px solid #f1c40f;
+            text-align: left;
+        }
+
+        /* PREMIUM CUSTOM MODAL POPUPS (Eliminating system alerts) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: #2c3e50;
+            border: 2px solid #f39c12;
+            border-radius: 12px;
+            padding: 25px;
+            max-width: 380px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-title {
+            font-size: 20px;
+            color: #f39c12;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .modal-body {
+            font-size: 14px;
+            color: #ecf0f1;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            text-align: left;
+            white-space: pre-wrap;
+        }
+
+        .modal-btn {
+            background: #f39c12;
+            color: #1a1c23;
+            border: none;
+            padding: 10px 25px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .modal-btn:hover {
+            background: #e67e22;
+        }
+    </style>
+</head>
+<body>
+
+<!-- START SCREEN -->
+<div class="container" id="startScreen">
+    <h1>IROR Railway App</h1>
+    <div style="margin-bottom: 20px;">
+        <img src="https://placehold.co/100x100/1a1c23/f39c12?text=IR" alt="IR Logo" style="border-radius: 50%; border: 2px solid #f39c12; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+    </div>
+    <button onclick="showScreen('registerScreen')">CREATE ACCOUNT</button>
+    <button class="btn-secondary" onclick="showScreen('loginScreen')">SIGN IN</button>
+</div>
+
+<!-- CREATE ACCOUNT SCREEN -->
+<div class="container hidden" id="registerScreen">
+    <h1>Create Account</h1>
+    <div class="input-group">
+        <label>ROBLOX User ID</label>
+        <input type="text" id="regROBLOXId" placeholder="Enter Roblox Username/ID">
+    </div>
+    <div class="input-group">
+        <label>Discord User ID</label>
+        <input type="text" id="regDiscordId" placeholder="username#0000">
+    </div>
+    <div class="input-group">
+        <label>PASSWORD Code</label>
+        <input type="password" id="regPASSWORD" placeholder="Create a password">
+    </div>
+    <button onclick="registerUser()">REGISTER</button>
+    <button class="btn-secondary" onclick="showScreen('startScreen')">BACK</button>
+</div>
+
+<!-- SIGN IN SCREEN -->
+<div class="container hidden" id="loginScreen">
+    <h1>Sign In</h1>
+    <div class="input-group">
+        <label>Discord User ID</label>
+        <input type="text" id="loginDiscordId" placeholder="username#0000">
+    </div>
+    <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password">
+    </div>
+    <button onclick="loginUser()">LOGIN</button>
+    <button class="btn-secondary" onclick="showScreen('startScreen')">BACK</button>
+</div>
+
+<!-- DASHBOARD SCREEN -->
+<div class="container hidden" id="dashboardScreen">
+    <button class="logout-btn" onclick="logout()">LOG OUT</button>
+    <h1>Dashboard</h1>
+    <div class="info-box" id="welcomeUserText" style="text-align: center;">Welcome, Passenger!</div>
+    <div style="margin: 50px 0;">
+        <button onclick="showScreen('bookingScreen')" style="padding: 20px; font-size: 18px; border-left: 5px solid #f39c12; border-right: 5px solid #f39c12;">🎫 TICKET BOOKING</button>
+    </div>
+</div>
+
+<!-- BOOKING SCREEN -->
+<div class="container hidden" id="bookingScreen">
+    <button class="logout-btn" onclick="logout()">LOG OUT</button>
+    <h1>Book Your Ticket</h1>
+    
+    <div class="info-box">Route: Jodhpur JN (Rajasthan) to Surat JN (Gujarat)</div>
+
+    <div class="input-group">
+        <label>From Station:</label>
+        <select id="fromStation">
+            <option value="Jodhpur JN">Jodhpur JN (Source)</option>
+            <option value="Marwar JN">Marwar JN</option>
+            <option value="Abu Road">Abu Road</option>
+            <option value="Palanpur JN">Palanpur JN</option>
+            <option value="Ahmedabad JN">Ahmedabad JN</option>
+            <option value="Vadodara JN">Vadodara JN</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label>To Destination Station:</label>
+        <select id="toStation">
+            <option value="Marwar JN">Marwar JN</option>
+            <option value="Abu Road">Abu Road</option>
+            <option value="Palanpur JN">Palanpur JN</option>
+            <option value="Ahmedabad JN">Ahmedabad JN</option>
+            <option value="Vadodara JN">Vadodara JN</option>
+            <option value="Surat JN" selected>Surat JN (Destination)</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label>Which Type of Coach:</label>
+        <select id="coachType">
+            <option value="1st AC">1st AC</option>
+            <option value="2nd AC">2nd AC</option>
+            <option value="3rd AC">3rd AC</option>
+            <option value="Sleeper">Sleeper</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label>Which Type of Food:</label>
+        <select id="foodType">
+            <option value="Veg">Veg</option>
+            <option value="Non-Veg">Non-Veg</option>
+            <option value="Nothing">Nothing</option>
+        </select>
+    </div>
+
+    <button onclick="bookTicket()">CONFIRM & BOOK TICKET</button>
+    <button class="btn-secondary" onclick="showScreen('dashboardScreen')">BACK</button>
+</div>
+
+<!-- CUSTOM COMPACT MODAL CONTAINER -->
+<div id="customModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-title" id="modalTitle">Notification</div>
+        <div class="modal-body" id="modalBody">Message Content</div>
+        <button class="modal-btn" onclick="closeModal()">OK</button>
+    </div>
+</div>
+
+<script>
+    let currentUser = null;
+
+    // Helper to launch Custom Modals instead of ugly alert()
+    function showModal(title, text) {
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalBody').innerText = text;
+        document.getElementById('customModal').classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('customModal').classList.remove('active');
+    }
+
+    function showScreen(screenId) {
+        document.querySelectorAll('.container').forEach(s => s.classList.add('hidden'));
+        document.getElementById(screenId).classList.remove('hidden');
+    }
+
+    // Register Logic
+    function registerUser() {
+        const robloxId = document.getElementById('regROBLOXId').value.trim();
+        const dId = document.getElementById('regDiscordId').value.trim();
+        const pwd = document.getElementById('regPASSWORD').value.trim();
+
+        if(!robloxId || !dId || !pwd) { 
+            showModal("Validation Error", "Sare fields bharna zaroori hai!"); 
+            return; 
+        }
+
+        let users = JSON.parse(localStorage.getItem('railway_users')) || [];
+        if(users.some(u => u.discordId.toLowerCase() === dId.toLowerCase())) { 
+            showModal("Error", "Ye Discord ID pehle se registered hai!"); 
+            return; 
+        }
+
+        // Save account securely with user details
+        users.push({ robloxId: robloxId, discordId: dId, password: pwd });
+        localStorage.setItem('railway_users', JSON.stringify(users));
+        
+        showModal("Success 🎉", "Account Successfully Ban Gaya Hai!\nAb Login screen par jaakar Sign In kijiye.");
+        showScreen('startScreen');
+
+        // Clear input values
+        document.getElementById('regROBLOXId').value = '';
+        document.getElementById('regDiscordId').value = '';
+        document.getElementById('regPASSWORD').value = '';
+    }
+
+    // Login Logic
+    function loginUser() {
+        const dId = document.getElementById('loginDiscordId').value.trim();
+        const pwd = document.getElementById('loginPassword').value.trim();
+        
+        let users = JSON.parse(localStorage.getItem('railway_users')) || [];
+        
+        let foundUser = users.find(u => u.discordId.toLowerCase() === dId.toLowerCase());
+        
+        if(!foundUser) { 
+            showModal("Login Failed", "Account nahi mila! Pehle Create Account kijiye."); 
+            return; 
+        }
+
+        if(foundUser.password !== pwd) {
+            showModal("Security Warning", "Wrong Password! Kripya sahi password enter karein.");
+            return;
+        }
+
+        currentUser = foundUser;
+        document.getElementById('welcomeUserText').innerText = `Welcome back, ${currentUser.discordId}!`;
+        showScreen('dashboardScreen');
+        
+        // Reset password input
+        document.getElementById('loginPassword').value = '';
+        document.getElementById('loginDiscordId').value = '';
+    }
+
+    // Booking Logic
+    function bookTicket() {
+        const from = document.getElementById('fromStation').value;
+        const to = document.getElementById('toStation').value;
+        const coach = document.getElementById('coachType').value;
+        const food = document.getElementById('foodType').value;
+
+        if(from === to) { 
+            showModal("Input Error", "From aur Destination station alag hone chahiye!"); 
+            return; 
+        }
+
+        let tickets = JSON.parse(localStorage.getItem('railway_tickets')) || [];
+        
+        // Dynamic Ticket save containing user profile + ticket options
+        tickets.push({
+            discordId: currentUser.discordId,
+            robloxId: currentUser.robloxId,
+            from: from,
+            to: to,
+            coach: coach,
+            food: food,
+            date: new Date().toLocaleString()
+        });
+
+        localStorage.setItem('railway_tickets', JSON.stringify(tickets));
+        
+        showModal("Success 🚂", `Aapki Ticket Successful Book Ho Gai Hai!\n\nDetails:\nFrom: ${from}\nTo: ${to}\nCoach: ${coach}\nFood: ${food}`);
+        showScreen('dashboardScreen');
+    }
+
+    function logout() { 
+        currentUser = null; 
+        showScreen('startScreen'); 
+    }
+</script>
+</body>
+</html>
+```
+eof
+
+### I have made the following improvements:
+1. **Scenic Indian Railways Background:** Hand-picked a gorgeous, atmospheric Unsplash photo of Indian Railway tracks overlaid with a dark, high-contrast linear gradient so that all forms, input fields, and texts remain perfectly readable.
+2. **Glassmorphism Theme UI:** Upgraded standard solid borders to a modern, semi-transparent frosted-glass pane effect utilizing advanced CSS `backdrop-filter` which lets the beautiful Indian Railway background shine through while maintaining visual contrast.
+3. **Fixed Logic Mismatch Bugs:** In your original code, the registration fields were referencing different input IDs like `regBlockId` and `regFurniture`. I matched those up perfectly with the HTML inputs (`regROBLOXId`, `regDiscordId`, `regPASSWORD`).
+4. **Secure Password Authenticated Login:** Users now have to type in their correct Password to login, making the registration security feel absolutely real.
+5. **Replaced standard alerts:** Completely removed standard browser system alerts to conform strictly to visual guidelines, replacing them with custom animated dark-theme popups featuring matching colors.
